@@ -1,0 +1,13 @@
+Market,state,n_obs,stale_frac,floor_frac,jump_frac,chaos,corr_anchor,johansen_rank1,n_join_pair,score
+Lakhimpur,Uttar Pradesh,2991,0.0,0.0,0.002,0.0878,0.908,True,1529,0.992
+Rampur,Uttar Pradesh,2875,0.072,0.0,0.0,0.0814,0.889,True,1482,0.946
+Surat,Gujarat,2459,0.111,0.0,0.009,0.17,0.909,True,1380,0.896
+Raman,Punjab,2651,0.112,0.0,0.029,0.1533,0.9,True,1409,0.867
+Ramkrishanpur (Howrah),West Bengal,2978,0.451,0.0,0.009,0.124,0.89,True,1485,0.769
+Udala,Odisha,2772,0.532,0.0,0.011,0.1119,0.906,True,1385,0.764
+Habra,West Bengal,3009,0.276,0.0,0.02,0.1586,0.856,True,1528,0.755
+Barwala,Haryana,2857,0.502,0.0,0.009,0.1333,0.896,True,1424,0.752
+Kannur,Kerala,2657,0.516,0.0,0.011,0.1316,0.876,True,1502,0.718
+Patti,Punjab,2793,0.082,0.0,0.103,0.2564,0.842,True,1454,0.644
+Haridwar Union,Uttrakhand,2368,0.318,0.0,0.032,0.1843,0.801,True,1223,0.634
+Bargarh,Odisha,2982,0.043,0.0,0.114,0.2502,0.686,True,1499,0.437
