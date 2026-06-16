@@ -1,0 +1,11 @@
+{
+  "integration_order": {
+    "Lasalgaon": "I(1)",
+    "Mandsaur": "I(1)",
+    "Azadpur": "I(1)",
+    "Hubli": "I(1)"
+  },
+  "coint_rank": 3,
+  "det_order": 0,
+  "k_ar_diff": 1
+}
