@@ -4,12 +4,11 @@ Profile onion markets across all year-wise AGMARKNET files.
 
 Processes ONE year file at a time and accumulates only small per-group
 summaries — never holds more than a single year's onion rows in memory.
-Output: onion_market_profile.csv  (one row per market x year)
+Output: data/market reports/onion_market_profile.csv  (one row per market x year)
         plus a console shortlist of markets with continuous clean coverage.
 
 Usage:
     python onion_markets_profile.py /path/to/folder_with_year_csvs
-    python onion_markets_profile.py /path/to/folder --pattern "*.csv" --out profile.csv
 """
 
 import argparse
@@ -119,7 +118,7 @@ def main():
     ap.add_argument("folder", help="Folder containing year-wise files")
     ap.add_argument("--pattern", default="*.csv",
                     help="Glob pattern for year files (default *.csv)")
-    ap.add_argument("--out", default="onion_market_profile.csv")
+    ap.add_argument("--out", default="data/market reports/onion_market_profile.csv")
     ap.add_argument("--min-days", type=int, default=180,
                     help="Min trading days/year to count a year as 'covered'")
     ap.add_argument("--max-multi", type=float, default=0.10,
@@ -127,6 +126,8 @@ def main():
                          "(after dominant-variety filter this drops, but raw "
                          "rate flags markets needing the filter)")
     args = ap.parse_args()
+
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
 
     folder = Path(args.folder)
     files = sorted(folder.glob(args.pattern))

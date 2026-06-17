@@ -1,15 +1,16 @@
 {
  "argv": [
-  "/Users/jaganathapandiyan/Desktop/Python/SAAPM/Mandi Price Cointegration/venv/bin/python3",
+  "python",
   "-m",
   "ipykernel_launcher",
   "-f",
   "{connection_file}"
  ],
- "display_name": "venv",
+ "display_name": "Python 3 (ipykernel)",
  "language": "python",
  "metadata": {
-  "debugger": true
+  "debugger": true,
+  "supported_encryption": "curve"
  },
  "kernel_protocol_version": "5.5"
 }
