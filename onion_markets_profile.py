@@ -8,7 +8,7 @@ Output: data/market reports/onion_market_profile.csv  (one row per market x year
         plus a console shortlist of markets with continuous clean coverage.
 
 Usage:
-    python onion_markets_profile.py /path/to/folder_with_year_csvs
+    python onion_markets_profile.py data/raw
 """
 
 import argparse
@@ -33,6 +33,15 @@ def iter_onion_chunks(path: Path):
         # Excel can't be chunked natively; read once but immediately filter.
         df = pd.read_excel(path, usecols=lambda c: c in USECOLS)
         df.columns = df.columns.str.strip()
+        df = df[df["Commodity"].astype(str).str.contains("nion", case=False, na=False)]
+        if len(df):
+            yield df
+        return
+
+    if path.suffix.lower() == ".parquet":
+        df = pd.read_parquet(path)
+        df.columns = df.columns.str.strip()
+        df = df[[c for c in USECOLS if c in df.columns]]
         df = df[df["Commodity"].astype(str).str.contains("nion", case=False, na=False)]
         if len(df):
             yield df
@@ -116,8 +125,8 @@ def profile_year(path: Path, year_label: str) -> pd.DataFrame:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", help="Folder containing year-wise files")
-    ap.add_argument("--pattern", default="*.csv",
-                    help="Glob pattern for year files (default *.csv)")
+    ap.add_argument("--pattern", default="*.parquet",
+                    help="Glob pattern for year files (default *.parquet)")
     ap.add_argument("--out", default="data/market reports/onion_market_profile.csv")
     ap.add_argument("--min-days", type=int, default=180,
                     help="Min trading days/year to count a year as 'covered'")

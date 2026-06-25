@@ -23,8 +23,7 @@ the exact failure modes seen with Bargarh and Hubli:
     - n_join        : balanced-panel obs if this candidate is added
 
 Usage:
-    python market_candidates.py /path/to/year_files \
-        --fixed Lasalgaon Agra \
+    python market_candidates.py data/raw \
         --top 12          # screen the 12 cleanest-by-profile candidates
 
 Requires: pandas, numpy, statsmodels
@@ -59,6 +58,9 @@ def load_market_series(files, market, start, end):
             continue
         if Path(f).suffix.lower() in (".xlsx", ".xls"):
             df = pd.read_excel(f, usecols=lambda c: c in USECOLS)
+        elif Path(f).suffix.lower() == ".parquet":
+            df = pd.read_parquet(f)
+            df = df[[c for c in USECOLS if c in df.columns]]
         else:
             df = pd.read_csv(f, usecols=lambda c: c.strip() in USECOLS,
                              low_memory=False)
@@ -166,7 +168,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--profile", default="data/market reports/onion_market_profile.csv")
-    ap.add_argument("--pattern", default="*.csv")
+    ap.add_argument("--pattern", default="*.parquet")
     ap.add_argument("--start", type=int, default=2017)
     ap.add_argument("--end", type=int, default=2025)
     ap.add_argument("--fixed", nargs="+", default=["Lasalgaon", "Agra"])

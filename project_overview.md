@@ -26,8 +26,8 @@ The four mandis together span the West production belt, the West demand corridor
 
 | Item | Detail |
 |---|---|
-| Source | Kaggle dataset (scraped from data.gov.in / AGMARKNET, Directorate of Marketing & Inspection, GoI) |
-| Kaggle | https://www.kaggle.com/datasets/khandelwalmanas/daily-commodity-prices-india |
+| Source | [AGMARKNET](https://data.gov.in) — Directorate of Marketing & Inspection, GoI, via [Kaggle mirror](https://www.kaggle.com/datasets/khandelwalmanas/daily-commodity-prices-india) |
+| Raw files | Included in `data/raw/` as Parquet (converted from original year-wise CSVs) |
 | Mandis | Lasalgaon (MH), Surat (GJ), Agra (UP), Uluberia (WB) |
 | Frequency | Daily modal prices (₹/quintal) |
 | Raw span | Jan 2018 – Oct 2025 (1,502 trading days) |
@@ -389,7 +389,10 @@ Mandi Price Cointegration/
 ├── market_candidates.py          # screen and rank candidate mandis for the panel
 ├── pretest_conclusions.json      # RANK=3, K_DIFF=2, det_order=0 (NB2 → NB3 contract)
 ├── data/
-│   ├── raw/                      # original AGMARKNET CSV/XLSX files
+│   ├── raw/                      # AGMARKNET year files as Parquet (2001–2026)
+│   │   ├── 2001.parquet          # source: kaggle.com/datasets/khandelwalmanas/
+│   │   ├── ...                   #         daily-commodity-prices-india
+│   │   └── 2026.parquet
 │   ├── processed/
 │   │   ├── cleaned_data.csv      # full panel 2018–2025 (1,502 obs × 4 mandis)
 │   │   ├── train.csv             # training data 2022–2024 (641 obs)
